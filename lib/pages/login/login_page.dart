@@ -2,9 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart'; // <-- تم تصحيح هذا السطر
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'login_view_model.dart';
 import '../../utils/app_colors.dart';
+import '../signup/signup_page.dart'; // <-- استيراد صفحة Sign Up
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -39,7 +40,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // العنوان
                 const Text(
                   'Bienvenue sur BioTerms',
                   textAlign: TextAlign.center,
@@ -50,15 +50,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   ),
                 ),
                 const SizedBox(height: 32),
-
-                // اللوغو
                 Image.asset(
                   'assets/images/logo.png',
                   height: 80,
                 ),
                 const SizedBox(height: 48),
-
-                // حقل الإيميل
                 TextField(
                   controller: _emailController,
                   decoration: InputDecoration(
@@ -79,15 +75,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide:
-                          const BorderSide(color: AppColors.textLight, width: 2),
+                      borderSide: const BorderSide(
+                          color: AppColors.textLight, width: 2),
                     ),
                   ),
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 16),
-
-                // حقل كلمة المرور مع زر العين
                 TextField(
                   controller: _passwordController,
                   obscureText: !_isPasswordVisible,
@@ -128,8 +122,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   ),
                 ),
                 const SizedBox(height: 32),
-
-                // زر تسجيل الدخول
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.activeBgLight,
@@ -182,8 +174,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     ],
                   ),
                 ),
-
-                // زر تسجيل الدخول بـ Google
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.backgroundLight,
@@ -225,7 +215,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     ),
                     Flexible(
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          // --- التغيير هنا ---
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (context) => const SignUpPage()),
+                          );
+                        },
                         child: const Text(
                           'Créer un compte',
                           style: TextStyle(

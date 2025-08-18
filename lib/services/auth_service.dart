@@ -1,7 +1,7 @@
 // lib/services/auth_service.dart
 
 import 'package:appwrite/appwrite.dart';
-import 'package:appwrite/enums.dart'; // <-- هذا هو السطر المهم اللي كان ناقص
+import 'package:appwrite/enums.dart';
 import 'package:appwrite/models.dart' as models;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'appwrite_client.dart';
@@ -58,13 +58,61 @@ class AuthService {
   Future<void> loginWithGoogle() async {
     try {
       await _account.createOAuth2Session(
-        provider: OAuthProvider.google, // دابا خاصها تخدم بلا مشاكل
+        provider: OAuthProvider.google,
         success: 'http://localhost:3000',
         failure: 'http://localhost:3000',
       );
     } on AppwriteException catch (e) {
       throw Exception(
           e.message ?? 'Une erreur est survenue lors de la connexion avec Google');
+    }
+  }
+  
+  // --- Use Case 5: إنشاء حساب جديد (Signup) ---
+  Future<models.User> signUp({
+    required String email,
+    required String password,
+    String? name, // Name is optional in create method
+  }) async {
+    try {
+      final user = await _account.create(
+        userId: ID.unique(),
+        email: email,
+        password: password,
+        name: name,
+      );
+      return user;
+    } on AppwriteException catch (e) {
+      throw Exception(e.message ?? 'Impossible de créer le compte');
+    }
+  }
+
+  // --- Use Case 6: طلب OTP ---
+  Future<models.Token> createEmailToken({required String userId, required String email}) async {
+    try {
+      final token = await _account.createEmailToken(
+        userId: userId,
+        email: email,
+      );
+      return token;
+    } on AppwriteException catch (e) {
+      throw Exception(e.message ?? 'Impossible d\'envoyer le code de vérification');
+    }
+  }
+
+  // --- Use Case 7: التحقق من OTP وإنشاء الجلسة ---
+  Future<models.Session> createSessionWithToken({
+    required String userId,
+    required String secret,
+  }) async {
+    try {
+      final session = await _account.createSession(
+        userId: userId,
+        secret: secret,
+      );
+      return session;
+    } on AppwriteException catch (e) {
+      throw Exception(e.message ?? 'Code de vérification invalide ou expiré');
     }
   }
 }

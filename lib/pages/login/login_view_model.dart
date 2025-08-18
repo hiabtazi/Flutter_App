@@ -4,17 +4,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'login_repository.dart';
 import '../../services/toast_manager.dart';
+import '../auth_checker.dart'; // <-- استيراد AuthChecker Provider
 import '../home/home_page.dart';
 
+// --- تعديل الـ Provider باش يمرر الـ ref للـ ViewModel ---
 final loginViewModelProvider =
     StateNotifierProvider<LoginViewModel, bool>((ref) {
   final loginRepository = ref.watch(loginRepositoryProvider);
-  return LoginViewModel(loginRepository);
+  return LoginViewModel(loginRepository, ref); // <-- تمرير ref هنا
 });
 
 class LoginViewModel extends StateNotifier<bool> {
   final LoginRepository _loginRepository;
-  LoginViewModel(this._loginRepository) : super(false);
+  final Ref _ref; // <-- إضافة Ref
+
+  // --- تعديل الـ Constructor باش يستقبل الـ ref ---
+  LoginViewModel(this._loginRepository, this._ref) : super(false);
 
   Future<void> login({
     required String email,
@@ -48,12 +53,12 @@ class LoginViewModel extends StateNotifier<bool> {
     }
   }
 
-  // --- دالة جديدة ---
   Future<void> loginWithGoogle(BuildContext context) async {
     state = true;
     try {
       await _loginRepository.loginWithGoogle();
-      // لا يوجد توجيه هنا، لأن Appwrite سيتولى إعادة التحميل
+      // --- هنا هو الحل: إعادة تنفيذ الـ Provider ديال التحقق ---
+      _ref.invalidate(authStateProvider);
     } catch (e) {
       debugPrint('<<<<<<<<<<< GOOGLE LOGIN ERROR: $e >>>>>>>>>>>');
       if (context.mounted) {
