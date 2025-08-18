@@ -10,4 +10,5 @@ class AppColors {
   static const Color borderColorLight = Color(0xFFE0E0E0);
   static const Color activeBgLight = Color(0xFF333333);
   static const Color activeTextLight = Color(0xFFFFFFFF);
+  static const Color cardBackgroundLight = Color(0xFFF7F7F7);
 }

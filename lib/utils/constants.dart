@@ -1,18 +1,13 @@
 // lib/utils/constants.dart
 
 class AppwriteConstants {
-  // --- Appwrite Project Details ---
-  // هذه المعلومات تأتي من إعدادات مشروعك في Appwrite
   static const String projectId = '66bdd9ef0022a854dccc';
   static const String apiEndpoint = 'https://fra.cloud.appwrite.io/v1';
-
-  // --- Appwrite Database Details ---
-  // هذا هو ID قاعدة البيانات التي أنشأتها
   static const String databaseId = '66bddcb3002ce9c16742';
 
   // --- Appwrite Collection IDs ---
-  // هنا سنضيف IDs المجموعات (Collections) لاحقاً
-  // مثال:
-  // static const String termsCollectionId = 'YOUR_TERMS_COLLECTION_ID';
-  // static const String usersCollectionId = 'YOUR_USERS_COLLECTION_ID';
+  // --- أضف السطر التالي بالـ ID الصحيح ---
+  static const String termsCollectionId = '66bddd03002e43f7d4f1';
+  static const String userKeysCollectionId = '676dbd9b001599cb2b51';
+  static const String userConceptsCollectionId = '676dbc8e00107e180a0c';
 }
